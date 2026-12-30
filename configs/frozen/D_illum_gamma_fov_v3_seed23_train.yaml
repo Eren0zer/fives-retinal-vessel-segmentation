@@ -1,0 +1,74 @@
+model:
+  type: Unet
+  args: {}
+loss:
+  type: CE_DiceLoss
+  args: {}
+dataset:
+  type: FIVES
+  path: ../data/FIVES_illum_gamma_fov_v3
+  args: {}
+optimizer:
+  type: Adam
+  args:
+    lr: 0.0001
+    weight_decay: 1e-05
+lr_scheduler:
+  type: CosineAnnealingLR
+  args:
+    T_max: 70
+size: 512
+batch_size: 4
+random_seed: 55
+seed: 23
+seeds:
+- 23
+- 42
+- 7
+num_workers: 2
+epochs: 70
+save_dir: ../runs/D_illum_gamma_fov_v3/seed23/
+val_per_epochs: 1
+save_period: 10
+clahe: false
+tensorboard: true
+threshold: 0.5
+threshold_low: 0.3
+DTI: false
+amp: true
+tta: false
+CCC: false
+split_manifest: ../data/splits/A_raw_seed23_split55
+split_manifest_sha256: ab1e499a5ff932e82aa636985691c71221d1aa63534ca7a5fdbc6a15f6d61444
+preprocessing_id: illum_gamma_fov_v3
+preprocessing_spec:
+  method: illum_gamma_fov_v3
+  parameters:
+    illumination:
+      sigma: 60.0
+      bg_size: 512
+      gamma: 1.0
+      fov_thresh: 15
+    fov:
+      work_size: 512
+      boundary_points: observed_convex_hull_vertices
+      final_mask: circle_union_largest_native_rgb_component
+      corner_fraction: 0.0625
+      excess_floor: 4.0
+      noise_mad_multiplier: 4.0
+      median_kernel: 5
+      seed: 23
+      iterations: 768
+      max_points: 2048
+      residual_px512: 2.0
+      min_inlier_fraction: 0.75
+      sectors: 12
+      min_supported_sectors: 8
+      min_points_per_sector: 3
+      area_min: 0.65
+      area_max: 0.85
+      center_offset_max: 0.1
+preprocessing_qc_decision_sha256: 3156e264e4556efe730872b8643d5736d36e5a4b413e42850dec6b323b475bc0
+d_training_gate: explicit_training_authorization
+d_fov_v3_review_release: ../artifacts/protocol/D_fov_v3_dataset_review_release_v1.json
+d_fov_v3_review_release_sha256: 72e2214570d7005e2d525265168e0bb626406f11f3e2cbb482c64410f796f4a5

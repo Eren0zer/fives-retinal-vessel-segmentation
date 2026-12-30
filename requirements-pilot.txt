@@ -1,0 +1,17 @@
+segmentation-models-pytorch==0.3.3
+timm==0.9.2
+numpy<2
+opencv-python-headless
+scikit-learn
+scikit-image
+tensorboard
+tqdm
+ttach==0.0.3
+munch
+loguru
+ruamel.yaml<0.18
+Pillow
+openpyxl
+six
+scipy
+matplotlib

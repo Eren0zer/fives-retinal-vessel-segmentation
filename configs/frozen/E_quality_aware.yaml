@@ -1,0 +1,55 @@
+# New-run config; original configs and completed A records are preserved.
+model:
+  type: Unet
+  args:
+    {}
+loss:
+  type: CE_DiceLoss
+  args:
+    {}
+
+dataset:
+  type: FIVES
+  path: ../data/FIVES
+  args:
+    {}
+
+optimizer:
+  type: Adam
+  args:
+    lr: 1e-4
+    weight_decay: 1e-5
+
+lr_scheduler:
+  type: CosineAnnealingLR
+  args:
+    T_max: 70
+
+size: 512
+batch_size: 4
+random_seed: 55
+seed: 23
+seeds: [23, 42, 7]
+num_workers: 2
+epochs: 70
+save_dir: ../runs/E_quality_aware/seed23/
+val_per_epochs: 1
+save_period: 10
+clahe: false
+quality_aug: true
+quality_weight: 3.0
+quality_csv: ../data/quality.csv
+
+tensorboard: true
+threshold: 0.5
+threshold_low: 0.3
+DTI: false
+amp: true
+tta: false
+CCC: false
+
+split_manifest: ../data/splits/A_raw_seed23_split55
+split_manifest_sha256: ab1e499a5ff932e82aa636985691c71221d1aa63534ca7a5fdbc6a15f6d61444
+preprocessing_id: raw
+
+preprocessing_spec: {method: raw, parameters: {}}

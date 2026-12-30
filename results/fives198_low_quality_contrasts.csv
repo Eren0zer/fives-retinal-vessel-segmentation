@@ -1,0 +1,4 @@
+contrast,n_images,dice_difference_pp,ci_low_pp,ci_high_pp
+section_cumulative-baseline,67,-0.0251,-0.1272,0.0745
+section_cumulative-section_bce,67,0.0892,-0.0079,0.1920
+section_cumulative-section_mass,67,0.0034,-0.1082,0.1033

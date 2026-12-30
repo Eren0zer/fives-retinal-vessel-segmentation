@@ -1,0 +1,11 @@
+method,overall_dice_pct,low_quality_dice_pct,good_quality_dice_pct
+baseline,90.1617,85.1136,92.7435
+clce,90.0818,85.0292,92.6659
+scnp_joint,89.9485,84.7515,92.6064
+branch_point,90.1252,85.0678,92.7118
+branch_interval,90.1338,85.0624,92.7275
+pair_rank,90.1028,84.9145,92.7563
+cbdice,90.0635,84.9572,92.6752
+section_bce,90.1084,84.9993,92.7215
+section_mass,90.1403,85.0852,92.7258
+section_cumulative,90.1589,85.0886,92.7522

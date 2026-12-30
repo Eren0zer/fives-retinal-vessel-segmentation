@@ -1,0 +1,43 @@
+model:
+  type: Unet
+  args:
+    {}
+loss:
+  type: CE_DiceLoss
+  args:
+    {}
+
+dataset:
+  type: FIVES
+  path: ../data/FIVES
+  args:
+    {}
+
+optimizer:
+  type: Adam
+  args:
+    lr: 1e-4
+    weight_decay: 1e-5
+
+lr_scheduler:
+  type: CosineAnnealingLR
+  args:
+    T_max: 10
+
+size: 512
+batch_size: 4
+random_seed: 23
+num_workers: 4
+epochs: 10
+save_dir: ../runs/pilot_A/
+val_per_epochs: 1
+save_period: 5
+clahe: false
+
+tensorboard: true
+threshold: 0.5
+threshold_low: 0.3
+DTI: false
+amp: true
+tta: false
+CCC: false

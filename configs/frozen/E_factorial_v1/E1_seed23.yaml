@@ -1,0 +1,104 @@
+model:
+  type: Unet
+  args: {}
+loss:
+  type: CE_DiceLoss
+  args: {}
+dataset:
+  type: FIVES_E_factorial_v1
+  path: C:\Ders\FIVES\fives-kalite\data\FIVES
+  args: {}
+optimizer:
+  type: Adam
+  args:
+    lr: 0.0001
+    weight_decay: 1e-05
+lr_scheduler:
+  type: CosineAnnealingLR
+  args:
+    T_max: 70
+size: 512
+batch_size: 4
+random_seed: 55
+seed: 23
+seeds:
+- 23
+- 42
+- 7
+num_workers: 2
+epochs: 70
+save_dir: C:\Ders\FIVES\fives-kalite\runs\E1_quality_dnorm_v1\seed23
+val_per_epochs: 1
+save_period: 10
+clahe: false
+tensorboard: true
+threshold: 0.5
+threshold_low: 0.3
+DTI: false
+amp: true
+tta: false
+CCC: false
+split_manifest: C:\Ders\FIVES\fives-kalite\data\splits\A_raw_seed23_split55
+split_manifest_sha256: ab1e499a5ff932e82aa636985691c71221d1aa63534ca7a5fdbc6a15f6d61444
+preprocessing_id: raw
+preprocessing_spec: &id001
+  method: raw
+  parameters: {}
+e_version: E_factorial_v1
+e_arm: E1
+e_sampling: disease_normalized_quality3_replacement
+e_augmentation: none
+quality_csv: C:\Ders\FIVES\fives-kalite\data\quality.csv
+quality_csv_sha256: 2f157101f98ae6d3df834e6055a4c84c2583a4802c2a35f56abe8ee68f152aa9
+e_sampling_descriptor:
+  version: E_factorial_sampling_v1
+  quality_csv_sha256: 2f157101f98ae6d3df834e6055a4c84c2583a4802c2a35f56abe8ee68f152aa9
+  weights_sha256: d4b279ab2061a26f4937704463c2ee987c482595145ee55beae4b887fea788cc
+  disease_counts:
+    A:
+      good: 109
+      bad: 14
+    D:
+      good: 81
+      bad: 34
+    G:
+      good: 61
+      bad: 61
+    N:
+      good: 116
+      bad: 4
+  expected_disease_draws:
+    A: 123
+    D: 115
+    G: 122
+    N: 120
+  expected_bad_draws: 201.06028118553897
+  fit_count: 480
+  replacement: true
+  limitation: Quality weighting and replacement jointly define S; group shares preserved
+    in expectation only.
+  policy: disease_normalized_quality3_replacement
+e_training_gate: explicit_training_authorization
+e_protocol_file: C:\Ders\FIVES\fives-kalite\artifacts\protocol\E_factorial_v1\PROTOCOL.json
+e_protocol_sha256: e8ca9dd5fa2ee2339c517d3a3a2acc34066c729c345de77f02db9347a146765a
+e_runtime_sources:
+  research/e_factorial_v1/contract.py: aedfe83bf557c8b67978b482021c55f09f12f37d21465db24fbb9771e72f44e9
+  research/e_factorial_v1/data.py: 64ee1f2efac373b7659154e082fa2c3c31de9daa211b057f31ceeae26244bbb9
+  research/e_factorial_v1/prepare.py: 5757ceaad2ac4929740f70893b3f44c74cc7f6e2b55471de3336a73754dd69ce
+  research/e_factorial_v1/runtime.py: 05794c2667a8f91383dd8cc15d1619dde3d7c57c78d92171c228acd7c49a5a46
+  research/e_factorial_v1/sampling.py: b4fa01ae359334f3c4285bc8a976ebe91f7445ceb9e44d6040f7277197ed9165
+  research/e_factorial_v1/test_contract.py: f46948e053ee1e9f5aab05840452d04cd250f7cba29ea0bea4ed36193fef2161
+  research/e_factorial_v1/test_cuda.py: 0e79bc1ff5773c8bd8eab0659f6938004c1558e7790a30cef805aedc8e0b15b3
+  research/e_factorial_v1/test_factorial.py: afa5c27b4ed427ded60a7b7ebd16da32aee403cebffcff248668b2f4f35e9541
+  research/e_factorial_v1/test_workers.py: bd9a9b4bd38ee46093be1a59d102c3034487e0379ba7b9f362787f59696b9784
+  research/e_factorial_v1/train.py: bce44688e66907aa182f8c26bef1b75a072b39cfd0b946619becddbb101e1b64
+  research/e_fov_v3_qc/candidate.py: 3a90e682ecb420eeba9db51c1d4c2bfe0a94429501f6c871d6d9acd4334c8ca3
+  research/e_fov_v3_qc/photometric_candidate.py: 586e54f2a52365669a908725678faac8c99721169fa69177a6c7b2c75c2e7fe8
+e_fov_bundle: C:\Ders\FIVES\fives-kalite\artifacts\protocol\E_factorial_v1\fov_bundle
+dataset_provenance:
+  kind: raw
+  split: train
+  recipe: *id001
+  split_manifest_sha256: ab1e499a5ff932e82aa636985691c71221d1aa63534ca7a5fdbc6a15f6d61444
+  n_images: 600
+  reference_dataset_order_sha256: 28a8a3679b07ba81676b474077e4f107777ad79d942e2bcf104734573d66c243
